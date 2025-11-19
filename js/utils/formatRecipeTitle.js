@@ -4,9 +4,11 @@
  * @returns {string} - The formatted title
  */
 export function formatRecipeTitle(title) {
-  if (!title) return "";
+  if (!title || typeof title !== "string") return "";
+
   return title
-    .split(" ")
+    .trim()
+    .split(/\s+/) // gère multiples espaces
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
     .join(" ");
 }
